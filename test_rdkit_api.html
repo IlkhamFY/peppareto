@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><body>
+<script src="https://unpkg.com/@rdkit/rdkit@2025.3.4-1.0.0/dist/RDKit_minimal.js"></script>
+<script>
+initRDKitModule().then(RDKit => {
+  const mol = RDKit.get_mol('c1ccccc1');
+  console.log('Methods:', Object.getOwnPropertyNames(Object.getPrototypeOf(mol)).filter(m => m.includes('smiles') || m.includes('Smiles') || m.includes('SMILES') || m.includes('kekul') || m.includes('Kekul')));
+  console.log('get_smiles:', mol.get_smiles());
+  try { console.log('get_kekule_smiles:', mol.get_kekule_smiles()); } catch(e) { console.log('get_kekule_smiles FAILED:', e.message); }
+  try { console.log('get_smiles kekule:', mol.get_smiles(JSON.stringify({doKekule: true}))); } catch(e) { console.log('get_smiles doKekule FAILED:', e.message); }
+  
+  // Try all methods
+  const proto = Object.getPrototypeOf(mol);
+  const allMethods = Object.getOwnPropertyNames(proto).sort();
+  console.log('All methods:', allMethods.join(', '));
+  mol.delete();
+});
+</script>
+</body></html>

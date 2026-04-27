@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Multi-objective Pareto analysis of antimicrobial and anticancer peptides. Score by AMP activity, ACP activity, hemolytic risk, and solubility. 100% client-side descriptors." />
+    <meta name="author" content="Ilkham Yabbarov" />
+    <meta name="keywords" content="peptide, antimicrobial, anticancer, Pareto, multi-objective, AMP, ACP, drug discovery" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="PepPareto -- Multi-Objective Peptide Analysis" />
+    <meta property="og:description" content="Free Pareto analysis for bioactive peptides. In-browser descriptors, ML scores, MAP-Elites generation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PepPareto" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>PepPareto -- Multi-Objective Peptide Analysis</title>
+    <script>
+      // Restore theme preference before first paint to prevent flash
+      try {
+        const t = localStorage.getItem('theme')
+        if (t === 'dark') document.documentElement.classList.add('dark')
+      } catch(e) {}
+    </script>
+    <style>
+      body { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
