@@ -23,7 +23,7 @@ export default defineConfig({
       },
     },
   ],
-  base: '/',
+  base: '/peppareto/',
   build: {
     copyPublicDir: false, // handled by copy-public-wsl plugin above
   },
